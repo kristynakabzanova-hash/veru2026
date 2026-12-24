@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#162d43" id="theme-color">
+<title>Christmas Departure 2026 | Boarding Pass</title>
+<style>
+:root{color-scheme:light;--bg:#edf2f6;--navy:#162d43;--header:#162d43;--accent:#b59a5d;--ink:#172b3b;--muted:#607082;--line:#dce4ec;--paper:#fff;--soft:#f4f7fa;--button:#162d43;--btntext:#fff;--ticket-dark:#162d43;--ticket-light:#203d56;--ticket-ink:#fff;--ticket-sub:#d0dde8;--gold:#e5cb96;--error:#a12e38}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .8s,color .8s}
+header{background:var(--header);color:var(--ticket-ink);padding:27px 20px 34px;border-top:4px solid var(--accent);transition:background .8s,color .8s}
+.header-inner{max-width:680px;margin:auto;display:flex;align-items:center;gap:12px}
+.brand-icon{width:39px;height:39px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:23px;color:var(--gold)}
+.eyebrow,.kicker{font-size:10px;font-weight:750;letter-spacing:1.55px;text-transform:uppercase}.eyebrow{color:var(--gold)}.brand-name{font-weight:750;font-size:19px;line-height:1.3}
+main{max-width:720px;margin:-12px auto 0;padding:0 12px 30px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;margin-bottom:16px;box-shadow:0 5px 18px #162d430a;overflow:hidden;transition:background .7s,border-color .7s}
+.panel-head{padding:18px 20px;background:var(--soft);border-bottom:1px solid var(--line)}.panel-body{padding:21px 20px}
+.kicker{color:var(--muted)}h1,h2,p{margin:0}h1{font-size:23px;line-height:1.3;margin:4px 0 0;letter-spacing:-.4px}h2{font-size:19px;line-height:1.3}.intro p+p{margin-top:11px}
+.ticket{overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 26px #162d4314;transition:background .8s,border-color .8s}
+.ticket-top{padding:22px 21px;background:linear-gradient(120deg,var(--ticket-dark),var(--ticket-light));color:var(--ticket-ink);position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ticket-top .kicker{color:var(--ticket-sub)}.ticket-top h2{font-size:27px;line-height:1.2;letter-spacing:1.6px;margin:5px 0 2px}.ticket-top p{font-size:13px;color:var(--ticket-sub)}
+.plane{font-size:33px;line-height:1;transform:rotate(-30deg);color:var(--gold);margin-right:3px}
+.ticket-body{padding:20px}
+.passenger{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.label,.field-label{font-size:10px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.passenger-name{font-size:25px;font-weight:750;letter-spacing:.8px;line-height:1.3}
+.status{color:#8a6330;background:#f9f2e5;border:1px solid #e8d8ba;border-radius:6px;max-width:130px;text-align:center;padding:6px 9px;font-size:10px;font-weight:750;letter-spacing:.6px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;border-top:1px solid var(--line);padding-top:17px}.wide{grid-column:1/-1}
+.field-label{display:block;margin-bottom:5px}input{width:100%;min-width:0;border:1px solid #b4c3d1;border-radius:8px;background:#fff;color:var(--ink);padding:12px;font:650 17px/1.4 system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase}input::placeholder{font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:#788594}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.locked{border-top:1px solid var(--line);margin-top:21px;padding-top:6px}
+.locked-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.locked-row:last-child{border-bottom:0}.locked-row .label{max-width:50%}.value{font-size:12px;color:var(--muted);text-align:right;font-weight:700;letter-spacing:.4px}
+.lock{display:inline-block;width:10px;height:8px;border:1.3px solid currentColor;border-radius:2px;position:relative;margin-right:5px}.lock:before{content:"";position:absolute;left:1.5px;top:-6px;width:5px;height:6px;border:1.3px solid currentColor;border-radius:4px 4px 0 0;border-bottom:0}
+.ticket-stub{position:relative;border-top:2px dashed var(--line);background:var(--soft);padding:17px 20px;text-align:center}.ticket-stub:before,.ticket-stub:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--bg);top:-10px}.ticket-stub:before{left:-10px}.ticket-stub:after{right:-10px}
+button{appearance:none;display:block;width:100%;background:var(--button);color:var(--btntext);border:0;border-radius:8px;padding:15px 12px;font:700 15px/1.3 system-ui,sans-serif;cursor:pointer;margin-top:16px}
+.feedback{color:var(--error);background:#fff1f1;border:1px solid #e8c1c5;padding:11px 12px;border-radius:8px;margin-top:12px;font-size:14px}
+.feedback strong{display:block;font-size:12px;letter-spacing:.6px;margin-bottom:4px}
+.reveal-card{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:15px;margin-top:17px;text-align:center;padding:30px 23px 26px;box-shadow:0 8px 32px #76521b13}
+.reveal-card:before{content:"";display:block;width:65px;height:2px;background:#b98c42;margin:0 auto 17px}.reveal-card .overline{color:#876122;font-size:11px;font-weight:750;letter-spacing:2px}
+.reveal-card h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(29px,7vw,41px);color:#78521c;line-height:1.17;margin:7px 0 17px}.reveal-card p{margin:15px auto 0;max-width:470px;color:#433526;text-align:left}.reveal-card .wish{text-align:center;font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#79541c;font-size:23px;margin-top:26px}
+.confirmed-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px 10px;border-top:1px solid var(--line);padding-top:17px}.confirmed-fields .full{grid-column:1/-1}.confirmed-fields strong{display:block;font-size:19px;line-height:1.6;color:#4b3316;letter-spacing:.4px}.confirmed-fields .seat{font-size:25px}
+.premium-info{border-top:1px solid #d9c39d;border-bottom:1px solid #d9c39d;margin-top:20px;padding:19px 0;text-align:center}.premium-info .label{color:#825e29}.premium-airline{font:400 29px/1.2 Georgia,"Times New Roman",serif;color:#5a3b15;margin-top:6px}.premium-aircraft{font-size:13px;letter-spacing:1.6px;font-weight:700;color:#91682d;margin-top:7px}.premium-class{font:400 clamp(30px,8vw,42px)/1.2 Georgia,"Times New Roman",serif;color:#815617;margin-top:10px;letter-spacing:2px}
+body.premium{--bg:#f4ead7;--header:#9c742e;--accent:#caa561;--ink:#48341c;--muted:#806338;--line:#d8c29a;--paper:#fffbf3;--soft:#f4e7cd;--ticket-dark:#a6792b;--ticket-light:#d9b66d;--ticket-ink:#2f2111;--ticket-sub:#39260f;--gold:#fff1d2}
+body.premium .status{color:#694816;background:#f4e4c2;border-color:#cba96b}
+body.premium .ticket-top h2{letter-spacing:1px;font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:30px}
+body.premium .ticket{box-shadow:0 8px 30px #8e68234a}
+footer{text-align:center;font-size:10px;letter-spacing:1.2px;font-weight:650;color:var(--muted);margin:22px 0 0}
+[hidden]{display:none!important}
+@media(max-width:370px){.panel-body,.ticket-body{padding:16px 13px}.ticket-top{padding:19px 14px}.fields{gap:12px 9px}.ticket-top h2{font-size:24px}.label,.field-label{letter-spacing:.7px}.reveal-card{padding:26px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="brand-icon" aria-hidden="true">✦</div><div><div class="eyebrow">Vánoční odlet</div><div class="brand-name" id="brand">Passenger Services</div></div></div></header>
+<main>
+<article class="panel" id="intro"><div class="panel-head"><div class="kicker">Document recovery</div><h1>Boarding pass recovery</h1></div><div class="panel-body intro">
+<p>Vážená cestující,</p>
+<p>nastal čas nástupu na palubu Vašeho letadla.</p>
+<p>Při závěrečné kontrole jsme však zjistili, že některé údaje na Vaší elektronické palubní vstupence nebyly správně načteny.</p>
+<p>K obnovení palubní vstupenky použijte informace, které jste získala v průběhu své vánoční cesty.</p>
+</div></article>
+<section class="ticket" aria-label="Palubní vstupenka">
+<div class="ticket-top"><div><div class="kicker">Vánoční odlet</div><h2 id="ticket-title">BOARDING PASS</h2><p id="ticket-subtitle">Document recovery</p></div><div class="plane" aria-hidden="true">✈</div></div>
+<div class="ticket-body">
+<div class="passenger"><div><div class="label">Passenger name</div><div class="passenger-name">VERONIKA</div></div><div class="status" id="status">INACTIVE</div></div>
+<form id="verification" novalidate>
+<div class="fields">
+<div class="wide"><label class="field-label" for="booking">Booking reference</label><input id="booking" maxlength="12" placeholder="Rezervační kód" autocomplete="off" autocapitalize="characters" spellcheck="false" required></div>
+<div><label class="field-label" for="flight">Flight number</label><input id="flight" maxlength="12" placeholder="Číslo letu" autocomplete="off" spellcheck="false" required></div>
+<div><label class="field-label" for="gate">Gate</label><input id="gate" maxlength="8" placeholder="Odletová brána" autocomplete="off" spellcheck="false" required></div>
+<div><label class="field-label" for="boarding">Boarding time</label><input id="boarding" maxlength="8" inputmode="numeric" placeholder="HH:MM" autocomplete="off" spellcheck="false" required></div>
+<div><label class="field-label" for="seat">Seat</label><input id="seat" maxlength="8" placeholder="Číslo sedadla" autocomplete="off" spellcheck="false" required></div>
+</div>
+<div class="locked">
+<div class="locked-row"><span class="label">Operating airline</span><span class="value"><i class="lock" aria-hidden="true"></i>UNAVAILABLE</span></div>
+<div class="locked-row"><span class="label">Aircraft type</span><span class="value"><i class="lock" aria-hidden="true"></i>UNAVAILABLE</span></div>
+<div class="locked-row"><span class="label">Travel class</span><span class="value"><i class="lock" aria-hidden="true"></i>UNAVAILABLE</span></div>
+</div>
+<button type="submit" id="submit">Restore boarding pass</button>
+<p class="feedback" id="feedback" role="alert" hidden><strong>BOARDING PASS VALIDATION FAILED</strong><span id="feedback-text"></span></p>
+</form>
+<div id="confirmed" hidden>
+<div class="confirmed-fields">
+<div class="full"><div class="label">Booking reference</div><strong>MTDSRV</strong></div>
+<div><div class="label">Flight</div><strong>CD 214</strong></div>
+<div><div class="label">Gate</div><strong>C12</strong></div>
+<div><div class="label">Boarding</div><strong>19:25</strong></div>
+<div class="full"><div class="label">Seat</div><strong class="seat">3F</strong></div>
+</div>
+<div class="premium-info">
+<div class="label">Operating airline</div>
+<div class="premium-airline">Emirates</div>
+<div class="premium-aircraft">AIRBUS A380</div>
+<div class="premium-class">FIRST CLASS</div>
+</div>
+</div>
+</div>
+<div class="ticket-stub"><div class="kicker" id="stub-status">Boarding pass inactive</div></div>
+</section>
+<section class="reveal-card" id="success" tabindex="-1" hidden>
+<div class="overline">EMIRATES · AIRBUS A380</div><h2>Welcome to First Class</h2>
+<p>Vážená Veroniko,</p>
+<p>jménem kapitána a celé posádky Vás vítáme na palubě Airbusu A380 společnosti Emirates.</p>
+<p>Dovolte nám představit Vám malou ochutnávku cestování první třídou. Svůj vánoční dárek naleznete u ručníků.</p>
+<p class="wish">Krásné Vánoce!</p>
+</section>
+<noscript><p>Pro obnovení palubní vstupenky otevřete stránku ve webovém prohlížeči s povoleným JavaScriptem.</p></noscript>
+<footer>VÁNOŘNÍ ODLET · PASSENGER SERVICES</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ids=['booking','flight','gate','boarding','seat'];
+const compact=s=>s.toUpperCase().replace(/\s+/g,'');
+function timeValue(value){
+  const s=value.trim();
+  const m=s.match(/^(\d{1,2})\s*[:.]\s*(\d{2})$/)||s.match(/^(\d{2})(\d{2})$/);
+  return m?m[1].padStart(2,'0')+':'+m[2]:'';
+}
+let solved=false;
+for(const id of ids)$(id).addEventListener('input',()=>{$('feedback').hidden=true});
+$('verification').addEventListener('submit',e=>{
+  e.preventDefault();if(solved)return;
+  const answers=ids.map(id=>id==='boarding'?timeValue($(id).value):compact($(id).value));
+  if(!answers.every((a,i)=>a===['MTDSRV','CD214','C12','19:25','3F'][i])){
+    $('feedback-text').textContent=answers.every(Boolean)?'Zadané údaje neodpovídají údajům ve Vaší rezervaci. Před nástupem na palubu je prosím zkontrolujte.':'Vyplňte prosím všechny údaje na palubní vstupence.';
+    $('feedback').hidden=false;return;
+  }
+  solved=true;
+  $('feedback').hidden=true;
+  $('verification').hidden=true;
+  $('intro').hidden=true;
+  $('confirmed').hidden=false;
+  document.body.classList.add('premium');
+  $('theme-color').setAttribute('content','#9c742e');
+  $('brand').textContent='First Class';
+  $('ticket-title').textContent='BOARDING PASS';
+  $('ticket-subtitle').textContent='First Class';
+  $('status').textContent='READY TO BOARD';
+  $('stub-status').textContent='Boarding pass confirmed';
+  $('success').hidden=false;
+  $('success').focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'auto'});
+});
+</script>
+</body>
+</html>

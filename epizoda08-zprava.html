@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10231f">
+<title>Christmas Departure 2026 | Flight Deck Communication</title>
+<style>
+:root{color-scheme:dark;--bg:#0e191d;--panel:#17282a;--display:#0b1713;--line:#3a5250;--ink:#e3eae5;--muted:#a9beb8;--green:#a6e3aa;--gold:#e5cb96;--error:#ffc0b7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#162d43;border-top:4px solid #b59a5d;padding:25px 20px 30px}
+.header-inner{max-width:680px;margin:auto;display:flex;align-items:center;gap:12px}
+.brand-icon{width:39px;height:39px;border:1px solid #d6bd86;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:23px;color:var(--gold)}
+.eyebrow,.kicker{font-size:10px;font-weight:750;letter-spacing:1.55px;text-transform:uppercase}.eyebrow{color:var(--gold)}.brand-name{font-weight:750;font-size:19px;line-height:1.3}
+main{max-width:720px;margin:-12px auto 0;padding:0 12px 30px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);background:#1b2f30}
+.panel-body{padding:21px 20px}.kicker{color:var(--muted)}
+h1,h2,p{margin:0}h1{font-size:23px;line-height:1.3;margin:4px 0 0;letter-spacing:-.4px}h2{font-size:18px;line-height:1.4}.intro p+p{margin-top:11px}
+.terminal{background:#10231f;border:1px solid #3c5950;border-radius:10px;padding:17px}
+.terminal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #3c5950;padding-bottom:13px}
+.terminal-top .kicker{color:#b4ccc3;letter-spacing:1.2px}.state{display:inline-flex;align-items:center;gap:6px;border:1px solid #746347;color:#f1d49b;background:#302a1d;border-radius:5px;padding:4px 8px;font:700 10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.7px;white-space:nowrap}.state:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.state.decoded{color:var(--green);border-color:#446c51;background:#193826}
+.metadata{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin:17px 0}.meta-label{font:600 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#abc3b8;letter-spacing:1.1px}.meta-value{font:650 15px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#e0eee2;overflow-wrap:anywhere}
+.display{background:var(--display);border:1px solid #3a5549;padding:14px 11px 18px;border-radius:7px;box-shadow:inset 0 2px 6px #0004}
+.cipher{color:var(--green);font:700 clamp(17px,4vw,25px)/1.7 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;letter-spacing:1.2px;text-align:center;margin-top:8px;display:flex;justify-content:center;flex-wrap:wrap;column-gap:.7em}
+.instructions{border-top:1px solid #3c5950;margin-top:17px;padding-top:14px}.instructions p{font-size:14px;line-height:1.6;margin-top:7px}
+.tool{margin-top:22px}.tool-intro{font-size:13px;color:var(--muted);margin:5px 0 15px}
+.shift-control{display:flex;align-items:center;justify-content:center;gap:16px;border:1px solid var(--line);background:#10201f;border-radius:9px;padding:12px;margin-bottom:17px}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
+.step{display:grid;place-items:center;width:53px;height:49px;flex-shrink:0;border:1px solid #526b60;border-radius:8px;background:#233b33;color:#d9ebde;font:600 27px/1 system-ui,sans-serif}
+.step:disabled{opacity:.42;cursor:default}.shift-readout{min-width:100px;text-align:center}.shift-readout output{display:block;color:var(--green);font:650 30px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace}.sub{color:var(--muted);font-size:12px}
+.alphabet{display:grid;gap:12px}.alpha-group{min-width:0}.row-label{font-size:10px;font-weight:650;color:var(--muted);margin:0 0 4px;letter-spacing:.6px;text-transform:uppercase}.letters{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;margin-bottom:5px}.letter{display:grid;place-items:center;aspect-ratio:1.1;min-width:0;background:#243a36;color:#e2eee7;border:1px solid #3c584d;border-radius:4px;font:650 clamp(11px,3.8vw,16px)/1 ui-monospace,SFMono-Regular,Consolas,monospace}.letter.decoded{background:#193627;color:var(--green);border-color:#42674d}
+.form-area{margin-top:23px;border-top:1px solid var(--line);padding-top:19px}.form-area label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px}
+input{display:block;width:100%;border:1px solid #526b60;border-radius:8px;padding:13px 12px;background:#0d1b18;color:var(--ink);font-size:16px;min-width:0}input::placeholder{color:#a1b5ac;font-size:14px}input:disabled{color:var(--green);opacity:1}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.primary{display:block;width:100%;border:0;border-radius:8px;background:#b8d8ba;color:#14251b;font-weight:750;padding:15px;margin-top:12px}.primary:disabled{background:#345c43;color:#ddf0e2;cursor:default}
+.feedback{color:var(--error);background:#3a2929;border:1px solid #79534f;border-radius:7px;margin-top:11px;padding:10px 12px;font-size:14px}
+.success{margin-top:19px;border:1px solid #476d52;background:#11291c;border-radius:10px;padding:17px}.success h2{color:var(--green);font:700 17px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.success p{margin-top:12px;font-size:15px}.sign{color:#b6d2bd}.recovered{border:1px solid #456b50;background:#0a1c11;border-radius:6px;padding:12px;margin-top:14px}.recovered strong{font:700 17px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--green);display:block}
+footer{text-align:center;color:#8da39a;font-size:10px;letter-spacing:1.2px;font-weight:650;margin-top:20px}[hidden]{display:none!important}
+@media(min-width:620px){.alphabet{grid-template-columns:1fr 1fr}.letter{font-size:13px}}
+@media(max-width:370px){.panel-body{padding:16px 13px}.terminal{padding:13px 10px}.terminal-top .kicker{font-size:9px}.letter{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="brand-icon" aria-hidden="true">✦</div><div><div class="eyebrow">Vánoční odlet</div><div class="brand-name">Flight Deck Communication</div></div></div></header>
+<main>
+<article class="panel">
+  <div class="panel-head"><div class="kicker">Incoming passenger message</div><h1>Zpráva od kapitána</h1></div>
+  <div class="panel-body intro">
+    <p>Vážená cestující,</p>
+    <p>před zahájením nástupu na palubu Vám kapitán letadla zaslal osobní zprávu.</p>
+    <p>Z důvodu technické poruchy se ji však nepodařilo automaticky dešifrovat. Pokuste se obnovit původní zprávu prostřednictvím komunikačního terminálu.</p>
+    <p>Po úspěšném rozšifrování budete moci přistoupit k nástupu na palubu.</p>
+  </div>
+</article>
+<section class="panel" aria-label="Komunikační terminál">
+  <div class="panel-body">
+    <div class="terminal">
+      <div class="terminal-top"><div class="kicker">Flight Deck Communication</div><span class="state" id="state">ENCRYPTED</span></div>
+      <div class="metadata">
+        <div><div class="meta-label">FROM</div><div class="meta-value">FLIGHT DECK</div></div>
+        <div><div class="meta-label">TO</div><div class="meta-value">VERONIKA</div></div>
+        <div><div class="meta-label">FLIGHT IDENTIFICATION</div><div class="meta-value">CD 214</div></div>
+        <div><div class="meta-label">DECRYPTION MODE</div><div class="meta-value">REPEATING SEQUENCE</div></div>
+      </div>
+      <div class="display"><div class="meta-label">RECEIVED MESSAGE</div><div class="cipher" aria-label="RPH DBVGWRAN KCVGGN"><span>RPH</span><span>DBVGWRAN</span><span>KCVGGN</span></div></div>
+      <div class="instructions"><div class="meta-label">SYSTEM RECOVERY INSTRUCTIONS</div><p>Každé písmeno se musí vrátit o příslušný počet pozic v abecedě. Po každém třetím písmenu se sekvence posunů opakuje. Mezery zůstávají beze změny.</p></div>
+    </div>
+    <section class="tool" aria-label="Posuvná abeceda">
+      <h2>Decryption terminal</h2>
+      <p class="tool-intro">Nastavte posun v abecedě a porovnejte přijatá písmena s odpovídajícími obnovenými znaky.</p>
+      <div class="shift-control">
+        <button type="button" class="step" id="minus" aria-label="Zmenšit posun" disabled>−</button>
+        <div class="shift-readout"><output id="shift" aria-live="polite">0</output><div class="sub">Posun zpět</div></div>
+        <button type="button" class="step" id="plus" aria-label="Zvětšit posun">+</button>
+      </div>
+      <div id="alphabet" class="alphabet"></div>
+    </section>
+    <form id="decryption" class="form-area" novalidate>
+      <h2>Message recovery</h2>
+      <label for="answer">Rozšifrovaná zpráva</label>
+      <input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="Zadejte původní zprávu…" required>
+      <button id="submit" class="primary" type="submit">Decrypt message</button>
+      <p id="feedback" class="feedback" role="alert" hidden></p>
+    </form>
+    <section id="success" class="success" tabindex="-1" hidden>
+      <h2>✓ MESSAGE SUCCESSFULLY DECRYPTED</h2>
+      <p>Vážená cestující,</p>
+      <p>srdečně Vás vítám jménem celé posádky. Veškeré předletové formality byly úspěšně dokončeny a nastal čas přivítat Vás na palubě našeho letadla.</p>
+      <p>Těšíme se na Vás.</p>
+      <p class="sign">Kapitán a posádka</p>
+      <div class="recovered"><div class="meta-label">RECOVERED MESSAGE</div><strong>POD BAREVNÝM GAUČEM</strong></div>
+    </section>
+  </div>
+</section>
+<noscript><p>Pro rozšifrování zprávy je nutné otevřít stránku v prohlížeči s povoleným JavaScriptem.</p></noscript>
+<footer>VÁNOČNÍ ODLET · PASSENGER SERVICES</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+let shift=0,solved=false;
+const rows=[];
+for(let start=0;start<26;start+=13){
+  const group=document.createElement('div');group.className='alpha-group';
+  const heading=document.createElement('div');heading.className='row-label';heading.textContent='Přijatý znak';
+  const original=document.createElement('div');original.className='letters';
+  const secondHeading=document.createElement('div');secondHeading.className='row-label';secondHeading.textContent='Obnovený znak';
+  const decoded=document.createElement('div');decoded.className='letters';
+  for(let i=start;i<start+13;i++){
+    const a=document.createElement('span');a.className='letter';a.textContent=alphabet[i];original.append(a);
+    const b=document.createElement('span');b.className='letter decoded';decoded.append(b);rows.push(b);
+  }
+  group.append(heading,original,secondHeading,decoded);$('alphabet').append(group);
+}
+function render(){
+  $('shift').textContent=String(shift);
+  rows.forEach((cell,i)=>cell.textContent=alphabet[(i-shift+26)%26]);
+  $('minus').disabled=solved||shift===0;
+  $('plus').disabled=solved||shift===25;
+}
+$('minus').addEventListener('click',()=>{if(!solved&&shift>0){shift--;render()}});
+$('plus').addEventListener('click',()=>{if(!solved&&shift<25){shift++;render()}});
+function normalized(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase().replace(/\s+/g,' ')}
+$('answer').addEventListener('input',()=>{$('feedback').hidden=true});
+$('decryption').addEventListener('submit',e=>{
+  e.preventDefault();if(solved)return;
+  if(normalized($('answer').value)!=='POD BAREVNYM GAUCEM'){
+    $('feedback').textContent=$('answer').value.trim()?'Zprávu se nepodařilo obnovit. Zkontrolujte prosím rozšifrované znaky.':'Zadejte prosím rozšifrovanou zprávu.';
+    $('feedback').hidden=false;return;
+  }
+  solved=true;$('feedback').hidden=true;$('answer').value='POD BAREVNÝM GAUČEM';$('answer').disabled=true;$('submit').disabled=true;
+  $('submit').textContent='Message decrypted';$('state').textContent='DECRYPTED';$('state').classList.add('decoded');render();
+  $('success').hidden=false;$('success').focus();$('success').scrollIntoView({block:'nearest'});
+});
+render();
+</script>
+</body>
+</html>
